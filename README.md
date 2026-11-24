@@ -6,10 +6,10 @@
 1. Open the repo in GitHub Desktop.
 2. Make sure **Current Branch** says `main`, then click **Fetch origin** and **Pull origin** to get the latest changes.
 3. Click **Current Branch > New Branch** and name it using the pattern `role/what-you're-doing`, for example:
-   - `dev/match-flow`
-   - `design/login-mockup`
-   - `security/verification-spec`
-   - `docs/log3-testing-plan`
+   - `dev/flask-skeleton`
+   - `design/homepage-styling`
+   - `dev/match-api`
+   - `dev/match-page`
 
 ### While you work
 - Make your changes on your branch, never on `main`. Check the Current Branch label before you commit.
