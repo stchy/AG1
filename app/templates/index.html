@@ -1,2 +1,9 @@
-<h1>Welcome to AG1's Flask App</h1>
-<p>This is the home page of our Flask application.</p>
+{% extends "base.html" %}
+{% block content %}
+  <h1>Walking Companion</h1>
+  <p>Find a verified companion and plan a safe route.</p>
+  <nav>
+    <a class="button" href="/companions">Find a companion</a>
+    <a class="button" href="/route">Plan a safe route</a>
+  </nav>
+{% endblock %}
