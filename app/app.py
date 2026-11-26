@@ -15,5 +15,9 @@ def companions():
 def route_planner():
     return render_template('route.html')
 
+@app.route('/login')
+def login_page():
+    return render_template('login.html')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
