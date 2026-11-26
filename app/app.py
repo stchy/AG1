@@ -7,5 +7,13 @@ app = flask.Flask(__name__)
 def home():
     return render_template('index.html')
 
+@app.route('/companions')
+def companions():
+    return render_template('companions.html')
+
+@app.route('/route')
+def route_planner():
+    return render_template('route.html')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
