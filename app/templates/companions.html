@@ -3,7 +3,17 @@
 {% block content %}
   <h1>Find a companion</h1>
   <p>Match with other verified users for a safer, more social walking experience!</p>
+  <img id="photo" src="https://picsum.photos/seed/1/300/400" width="300" height="400">
   <a class="button" href="/">Back to home</a>
-  <a class="button" href="/companions">Like</a>
-  <a class="button" href="/companions">Pass</a>
+  <a class="button" onclick="nextphoto()">Like</a>
+  <a class="button" onclick="nextphoto()">Pass</a>
+
+  <script> 
+  // This script allows the user to move onto the next photo upon pressing like or pass.
+  let next = 1;
+  function nextphoto() {
+    next++
+    document.getElementById("photo").src = "https://picsum.photos/seed/" + next + "/300/400";
+  }
+  </script>
 {% endblock %}
