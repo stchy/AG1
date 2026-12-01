@@ -3,17 +3,34 @@
 {% block content %}
   <h1>Find a companion</h1>
   <p>Match with other verified users for a safer, more social walking experience!</p>
+  <p id="message" class="match-message"></p>
   <img id="photo" src="https://picsum.photos/seed/1/300/400" width="300" height="400">
   <a class="button" href="/">Back to home</a>
-  <a class="button" onclick="nextphoto()">Like</a>
-  <a class="button" onclick="nextphoto()">Pass</a>
+  <a class="button" onclick="like()">Like</a>
+  <a class="button" onclick="pass()">Pass</a>
 
   <script> 
   // This script allows the user to move onto the next photo upon pressing like or pass.
   let next = 1;
+  let timer;
   function nextphoto() {
     next++
+    clearMessage();
     document.getElementById("photo").src = "https://picsum.photos/seed/" + next + "/300/400";
+  }
+  // Because this is a low-fi demo, the user has a 50/50 chance to match with whoever they're liking
+  function like() {
+    const matched = Math.random() <0.5;
+    document.getElementById("message").textContent = 
+      matched ? "You've matched!" : "Unfortunately, you have not matched with this person yet."
+      timer = setTimeout(nextphoto, 1500);
+  }
+  function pass() {
+    clearTimeout(timer)
+    nextphoto();
+  }
+  function clearMessage() {
+    document.getElementById("message"). textContent = ""
   }
   </script>
 {% endblock %}
