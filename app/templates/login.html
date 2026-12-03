@@ -14,3 +14,18 @@
   <a class="button" href="/signup">sign up</a>
 </form>
 {% endblock %}
+
+{% extends "base.html" %}
+{% block title %}Login page{% endblock %}
+
+{% block content %}
+    <h1>Please log in</h1>
+
+    <p>
+        Don't have an account?
+        <a href="{{ url_for('signup') }}">Sign Up</a>
+    </p>
+
+    <a class="button" href="/route">Plan a route</a>
+
+{% endblock %}
