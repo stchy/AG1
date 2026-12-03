@@ -110,11 +110,11 @@ def signup():
             ), 400
 
         # All validation checks have passed
-    return render_template(
-    'route.html',
-    message='Validation successful.',
-    today=today
-)
+        return render_template(
+            'route.html',
+            message='Validation successful.',
+            today=today
+        )
 
     # display the sign-up page
     return render_template('signup.html', today=today)
