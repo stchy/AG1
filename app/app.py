@@ -22,7 +22,10 @@ def login_page():                                 ##dufine the function that wil
         password = request.form['password']       ##read the failed value under password
 
         if not email or not password:             ##check either email or password is wrong
-            return render_template('login.html')
+            return render_template('login.html', message="Please fill in all fields.")
+        
+        else:
+            return render_template('route.html')
         
         return render_template(
         'login.html',
