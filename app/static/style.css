@@ -67,3 +67,63 @@ nav {
 .button {
     width: 100%;
 }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+label {
+    text-align: left;
+    font-weight: 700;
+    color: #1B3D2E;
+}
+
+input[type="text"], select {
+    padding: 12px;
+    border: 4px solid #1B3D2E;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button[type="submit"], input[type="submit"] {
+    padding: 12px;
+    border: 4px solid #1B3D2E;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #1B3D2E;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+button[type="submit"]:hover, input[type="submit"]:hover {
+    background: #ffffff;
+    color: #1B3D2E;
+    transform: translateY(-1px);
+}
+
+input[type="email"] {
+    padding: 12px;
+    border: 4px solid #1B3D2E;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input[type="password"] {
+    padding: 12px;
+    border: 4px solid #1B3D2E;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input[type="date"] {
+    padding: 12px;
+    border: 4px solid #1B3D2E;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
