@@ -1,3 +1,19 @@
+{% extends "base.html" %}                              
+{% block title %}Login page{% endblock %}             
+{% block content %}                                     
+{% if message %}
+  <p>{{ message }}</p>
+{% endif %}
+
+<form method="post" action="/login">                    
+  <label for="email">Email:</label>                    
+  <input type="email" id="email" name="email" required>               
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password" required>
+  <button type="submit">Log in</button>
+  <a class="button" href="/signup">sign up</a>
+</form>
+{% endblock %}
 
 {% extends "base.html" %}
 {% block title %}Login page{% endblock %}

@@ -17,8 +17,21 @@ def companions():
 def route_planner():
     return render_template('route.html')
 
-@app.route('/login')
-def login_page():
+@app.route('/login' , methods=['GET', 'POST'])    ##tell flask to use this function for the /login route and allow both GET and POST requests
+def login_page():                                 ##dufine the function that will handle the /login route
+    if request.method == 'POST':                  ##check wether the vistor submite the form or not
+        email = request.form['email']             ##read the failed value under email
+        password = request.form['password']       ##read the failed value under password
+
+        if not email or not password:             ##check either email or password is wrong
+            return render_template('login.html', message="Please fill in all fields.")
+        
+        else:
+            return render_template('route.html')
+        
+        return render_template(
+        'login.html',
+             message= "sign-in not set up yet"), 400                  ##return with message if both email and password are provided but sign in is not set up yet##
     return render_template('login.html')
 
 
