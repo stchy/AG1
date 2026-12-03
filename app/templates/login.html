@@ -5,24 +5,19 @@
   <p>{{ message }}</p>
 {% endif %}
 
+<h1>Please log in</h1>
+
 <form method="post" action="/login">                    
   <label for="email">Email:</label>                    
   <input type="email" id="email" name="email" required>               
   <label for="password">Password:</label>
   <input type="password" id="password" name="password" required>
   <button type="submit">Log in</button>
-  <a class="button" href="/signup">sign up</a>
 </form>
-
-
-
-    <h1>Please log in</h1>
 
     <p>
         Don't have an account?
         <a href="{{ url_for('signup') }}">Sign Up</a>
     </p>
-
-    <a class="button" href="/route">Plan a route</a>
 
 {% endblock %}
