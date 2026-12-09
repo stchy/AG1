@@ -97,6 +97,13 @@ nav {
     margin-top: 24px;
 }
 
+.companion-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
 form {
     display: flex;
     flex-direction: column;
