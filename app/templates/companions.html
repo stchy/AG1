@@ -5,9 +5,10 @@
   <p>Match with other verified users for a safer, more social walking experience!</p>
   <p id="message" class="match-message"></p>
   <img id="photo" src="https://picsum.photos/seed/1/300/400" width="300" height="400">
-  <a class="button" href="/">Back to home</a>
-  <a class="button" onclick="like()">Like</a>
-  <a class="button" onclick="pass()">Pass</a>
+  <div class="companion-button-group">
+    <a class="button" onclick="like()">Like</a>
+    <a class="button" onclick="pass()">Pass</a>
+  </div>
 
   <script> 
   // This script allows the user to move onto the next photo upon pressing like or pass.
@@ -33,6 +34,7 @@
     document.getElementById("message"). textContent = ""
   }
   </script>
-  <p>Coming soon.</p>
-  <a class="button" href="/">Back to home</a>
+  <div class="companion-button-group">
+    <a class="button" href="/">Back to home</a>
+  </div>
 {% endblock %}
