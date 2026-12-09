@@ -2,13 +2,54 @@
 {% block title %}Plan a safe route{% endblock %}
 {% block content %}
   <h1>Plan a safe route</h1>
-  <p>Choose a route to your desired location!</p>
- <a class="button" onclick="document.getElementById('route-image').src='/static/images/route1.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 1 selected';"> Route 1 </a>
-  <a class="button" onclick="document.getElementById('route-image').src='/static/images/route2.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 2 selected';"> Route 2 </a>
-  <a class="button" onclick="document.getElementById('route-image').src='/static/images/route3.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 3 selected';"> Route 3 </a>
+  <p> Where do you want to go today?</p>
+  <a class="button" onclick="ShowDest('tesco')">Tesco </a>
+  <a class="button" onclick="ShowDest('costa')">Costa Coffee </a>
+  <a class="button" onclick="ShowDest('park')">Keenan Park </a>
+
+  <div class="routes tesco" hidden>
+  <p>Choose a route to Tesco!</p> 
+ <a class="button" onclick="ShowRoute('route1tesco', 'Route 1 - Tesco')">Route 1</a>
+ <a class="button" onclick="ShowRoute('route2tesco', 'Route 2 - Tesco')">Route 2</a>
+ <a class="button" onclick="ShowRoute('route3tesco', 'Route 3 - Tesco')">Route 3</a>
+ </div>
+ 
+ <div class="routes costa" hidden>
+  <p> Choose a route to Costa!</p>
+ <a class="button" onclick="ShowRoute('route1costa', 'Route 1 - Costa')">Route 1</a>
+ <a class="button" onclick="ShowRoute('route2costa', 'Route 2 - Costa')">Route 2</a>
+ <a class="button" onclick="ShowRoute('route3costa', 'Route 3 - Costa')">Route 3</a>
+ </div>
+
+  <div class="routes park" hidden>
+  <p> Choose a route to Keenan Park!</p>
+ <a class="button" onclick="ShowRoute('route1park', 'Route 1 - Keenan Park')">Route 1</a>
+ <a class="button" onclick="ShowRoute('route2park', 'Route 2 - Keenan Park')">Route 2</a>
+ <a class="button" onclick="ShowRoute('route3park', 'Route 3 - Keenan Park')">Route 3</a>
+ </div>
+
   <a class="button" href="/">Back to home</a>
   <br>
   <p id ="route-message"></p>
   <img id="route-image" hidden width="400">
+
+  <script> 
+    function ShowDest(dest){
+      document.querySelectorAll(".routes").forEach(function (div) {
+        div.hidden=true;
+      });
+      document.getElementById("route-image").hidden = true;
+      document.getElementById("route-message").textContent ="";
+      document.querySelector("." + dest).hidden = false;
+    }
+
+
+  function ShowRoute(file, label) {
+    document.getElementById("route-image").src = "/static/images/" + file + ".png";
+    document.getElementById("route-image").hidden = false;
+    document.getElementById("route-message").textContent = label + " selected";
+  }
+
+  </script>
 
 {% endblock %}
