@@ -3,8 +3,12 @@
 {% block content %}
   <h1>Plan a safe route</h1>
   <p>Choose a route to your desired location!</p>
-  <a class="button"> Route 1 </a>
-  <a class="button"> Route 2 </a>
-  <a class="button"> Route 3 </a>
+ <a class="button" onclick="document.getElementById('route-image').src='/static/images/route1.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 1 selected';"> Route 1 </a>
+  <a class="button" onclick="document.getElementById('route-image').src='/static/images/route2.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 2 selected';"> Route 2 </a>
+  <a class="button" onclick="document.getElementById('route-image').src='/static/images/route3.png'; document.getElementById('route-image').hidden=false; document.getElementById('route-message').textContent='Route 3 selected';"> Route 3 </a>
   <a class="button" href="/">Back to home</a>
+  <br>
+  <p id ="route-message"></p>
+  <img id="route-image" hidden width="400">
+
 {% endblock %}
