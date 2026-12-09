@@ -2,6 +2,70 @@
 {% block title %}Plan a safe route{% endblock %}
 {% block content %}
   <h1>Plan a safe route</h1>
-  <p>Coming soon.</p>
-  <a class="button" href="/">Back to home</a>
+  <p> Where do you want to go today?</p>
+  <div class="route-button-group">
+    <a class="button" onclick="ShowDest('tesco', this)">Tesco </a>
+    <a class="button" onclick="ShowDest('costa', this)">Costa Coffee </a>
+    <a class="button" onclick="ShowDest('park', this)">Keenan Park </a>
+  </div>
+
+  <div class="routes tesco" hidden>
+    <p>Choose a route to Tesco!</p>
+    <div class="route-button-group">
+      <a class="button" onclick="ShowRoute('route1tesco', 'Route 1 - Tesco', this)">Route 1</a>
+      <a class="button" onclick="ShowRoute('route2tesco', 'Route 2 - Tesco', this)">Route 2</a>
+      <a class="button" onclick="ShowRoute('route3tesco', 'Route 3 - Tesco', this)">Route 3</a>
+    </div>
+  </div>
+ 
+  <div class="routes costa" hidden>
+    <p> Choose a route to Costa!</p>
+    <div class="route-button-group">
+      <a class="button" onclick="ShowRoute('route1costa', 'Route 1 - Costa', this)">Route 1</a>
+      <a class="button" onclick="ShowRoute('route2costa', 'Route 2 - Costa', this)">Route 2</a>
+      <a class="button" onclick="ShowRoute('route3costa', 'Route 3 - Costa', this)">Route 3</a>
+    </div>
+  </div>
+
+  <div class="routes park" hidden>
+    <p> Choose a route to Keenan Park!</p>
+    <div class="route-button-group">
+      <a class="button" onclick="ShowRoute('route1park', 'Route 1 - Keenan Park', this)">Route 1</a>
+      <a class="button" onclick="ShowRoute('route2park', 'Route 2 - Keenan Park', this)">Route 2</a>
+      <a class="button" onclick="ShowRoute('route3park', 'Route 3 - Keenan Park', this)">Route 3</a>
+    </div>
+  </div>
+
+  <a class="button route-back" href="/">Back to home</a>
+  <br>
+  <p id ="route-message"></p>
+  <img id="route-image" hidden width="400">
+
+  <script> 
+    function selectButton(button) {
+      document.querySelectorAll(".route-button-group .button").forEach(function (item) {
+        item.classList.toggle("is-selected", item === button);
+      });
+    }
+
+    function ShowDest(dest, button){
+      selectButton(button);
+      document.querySelectorAll(".routes").forEach(function (div) {
+        div.hidden=true;
+      });
+      document.getElementById("route-image").hidden = true;
+      document.getElementById("route-message").textContent ="";
+      document.querySelector("." + dest).hidden = false;
+    }
+
+
+  function ShowRoute(file, label, button) {
+    selectButton(button);
+    document.getElementById("route-image").src = "/static/images/" + file + ".png";
+    document.getElementById("route-image").hidden = false;
+    document.getElementById("route-message").textContent = label + " selected";
+  }
+
+  </script>
+
 {% endblock %}

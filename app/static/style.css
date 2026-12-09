@@ -26,6 +26,14 @@ h1 {
   margin: 0 0 12px;
   color: #1B3D2E;
   line-height: 1.1;
+  font-size: 24px;
+}
+
+h2{
+  margin: 0 0 12px;
+  color: #1B3D2E;
+  line-height: 1.1;
+  font-size: 20px;
 }
 
 p {
@@ -60,12 +68,33 @@ nav {
   transform: translateY(-1px);
 }
 
+.button.is-selected,
+.button.is-selected:hover {
+  border-color: #1B3D2E;
+  background: #dce9df;
+  color: #1B3D2E;
+}
+
 nav {
     flex-direction: column;
 }
 
 .button {
     width: 100%;
+}
+
+.route-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.routes {
+    margin-top: 24px;
+}
+
+.route-back {
+    margin-top: 24px;
 }
 
 form {
@@ -126,4 +155,3 @@ input[type="date"] {
     border-radius: 8px;
     font-size: 16px;
 }
-
