@@ -7,8 +7,20 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+     {% if request.endpoint in ['home', 'companions', 'route_planner', 'messages', 'profile'] %}
+        <header>
+            <strong>Safe Stride</strong>
+            <nav aria-label="Main navigation">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('companions') }}">Companions</a>
+                <a href="{{ url_for('route_planner') }}">Routes</a>
+                <a href="{{ url_for('messages') }}">Messages</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+            </nav>
+        </header>
+    {% endif %}
+    <main>
+        {% block content %} {% endblock %}
+    </main>
 </body>
 </html>

@@ -1,9 +1,13 @@
 import flask
-from flask import render_template, request
+from flask import render_template, request, redirect, url_for
 from datetime import date
 import re
 
 app = flask.Flask(__name__)
+
+@app.route('/')
+def start():
+    return redirect(url_for('login_page'))
 
 @app.route('/')
 def home():
@@ -27,7 +31,7 @@ def login_page():                                 ##dufine the function that wil
             return render_template('login.html', message="Please fill in all fields.")
         
         else:
-            return render_template('route.html')
+            return redirect(url_for('home'))
         
         return render_template(
         'login.html',
@@ -109,12 +113,7 @@ def signup():
                 today=today
             ), 400
 
-        # All validation checks have passed
-        return render_template(
-            'route.html',
-            message='Validation successful.',
-            today=today
-        )
+        return redirect(url_for('home'))
 
     # display the sign-up page
     return render_template('signup.html', today=today)
