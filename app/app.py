@@ -1,11 +1,11 @@
 import flask
-from flask import render_template, request, redirect, url_for
+from flask import render_template, request, redirect, url_for, session
 from datetime import date
 import re
-
+import secrets
 
 app = flask.Flask(__name__)
-
+app.secret_key = secrets.token_hex(32)
 
 @app.route('/')
 def start():
@@ -18,6 +18,12 @@ def home():
 @app.route('/companions')
 def companions():
    
+    # check if the user is verified
+    if not session.get('verified', False):
+
+        return render_template('verification_required.html')
+
+    # allow verified users to access Companion Finder
     return render_template('companions.html')
 
 @app.route('/route')
@@ -26,11 +32,37 @@ def route_planner():
 
 @app.route('/messages')
 def messages():
+
+    if not session.get('verified'):
+        return render_template(
+            'verification_required.html'
+        )
     return render_template('messages.html')
 
-@app.route('/profile')
+@app.route('/profile', methods=['GET','POST'])
 def profile():
-    return render_template('profile.html')
+    #  account verification
+    if request.method == 'POST':
+
+        session['verified'] = True
+
+        return redirect(url_for('profile'))
+
+    # Retrieve personal information
+    full_name = session.get('full_name', 'Not provided')
+    date_of_birth = session.get('date_of_birth', 'Not provided')
+    gender = session.get('gender', 'Not provided')
+
+    # retrieve verification status
+    verified = session.get('verified', False)
+
+    return render_template(
+                        'profile.html',
+        full_name = full_name,
+        date_of_birth=date_of_birth,
+        gender=gender,
+        verified=verified                 
+    )
 
 @app.route('/login' , methods=['GET', 'POST'])    ##tell flask to use this function for the /login route and allow both GET and POST requests
 def login_page():                                 ##dufine the function that will handle the /login route
@@ -123,6 +155,13 @@ def signup():
                 message='Please select a valid gender.',
                 today=today
             ), 400
+        # store personal information
+        session['full_name'] = full_name
+        session['date_of_birth'] = date_of_birth
+        session['gender'] = gender
+
+        # initial verification status
+        session['verified'] = False
 
         return redirect(url_for('home'))
 
