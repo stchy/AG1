@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Verification Required | SafeStride{% endblock %}
+
+{% block content %}
+
+    <section class="verification-required">
+        <h1>Verification Required</h1>
+        <p>
+            You need to verify your account before
+            you can access both of Companion Finder amd messaging feature .
+        </p>
+        <p>
+            Account verification helps create a safer
+            and more trusted walking community.
+        </p>
+        <a class="button" href="{{ url_for('profile') }}">
+
+            Verify your account
+
+        </a>
+        <p>
+            <a href="{{ url_for('home') }}">
+
+                Back to Home
+            </a>
+        </p>
+    </section>
+
+{% endblock %}

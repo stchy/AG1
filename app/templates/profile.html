@@ -1,6 +1,72 @@
 {% extends "base.html" %}
-{% block title %} Profile | Safe Stride{% endblock %}
+
+{% block title %}My Profile | SafeStride{% endblock %}
+
 {% block content %}
-  <h1>Profile</h1>
-  <p>This page is currently under development. Profile management features will be added here.</p>
+    <div class="profile-heading">
+        <h1>My Profile</h1>
+        <p>View your personal information and manage your account.</p>
+    </div>
+
+    <section class="profile-section personal-information">
+        <h2>Personal Information</h2>
+        <div class="profile-fields">
+            <div class="profile-field">
+                <label for="full_name">Full Name</label>
+                <input type="text"
+                       id="full_name"
+                       value="{{ full_name }}"
+                       readonly>
+            </div>
+            <div class="profile-field">
+                <label for="date_of_birth">Date of Birth</label>
+                <input type="text"
+                       id="date_of_birth"
+                       value="{{ date_of_birth }}"
+                       readonly>
+            </div>
+            <div class="profile-field">
+                <label for="gender">Gender</label>
+                <input type="text"
+                       id="gender"
+                       value="{{ gender | capitalize }}"
+                       readonly>
+            </div>
+        </div>
+    </section>
+
+    <section class="profile-section account-verification">
+        <div class="profile-section-heading">
+            <h2>Account Verification</h2>
+            {% if verified %}
+                <span class="status-badge status-verified">Verified</span>
+            {% else %}
+                <span class="status-badge status-unverified">Unverified</span>
+            {% endif %}
+        </div>
+
+        {% if verified %}
+            <h3>Your account is now verified!</h3>
+            <p>
+                You can now access the Companion Finder and communicate with others to meet your matches.
+            </p>
+            <a class="button" href="{{ url_for('companions') }}">
+                Find a companion
+            </a>
+        {% else %}
+            <p>
+                Verify your account to access the Companion Finder and connect with other walking companions.
+            </p>
+            <h3>Verification Requirements</h3>
+            <ul class="verification-list">
+                <li>A valid passport or driving licence.</li>
+                <li>A clear photo of your face.</li>
+            </ul>
+            <form class="profile-verification-form"
+                  method="POST"
+                  action="{{ url_for('profile') }}">
+                <button type="submit">Verify account</button>
+            </form>
+        {% endif %}
+    </section>
 {% endblock %}
