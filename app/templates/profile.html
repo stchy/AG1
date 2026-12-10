@@ -1,86 +1,71 @@
 {% extends "base.html" %}
 
-{% block title %}My Profile | Safe Stride{% endblock %}
+{% block title %}My Profile | SafeStride{% endblock %}
 
 {% block content %}
+    <div class="profile-heading">
+        <h1>My Profile</h1>
+        <p>View your personal information and manage your account.</p>
+    </div>
 
-    <h1>My Profile</h1>
-
-    <p>
-        View your personal information and manage your account.
-    </p>
-    <section class="personal-information">
+    <section class="profile-section personal-information">
         <h2>Personal Information</h2>
-        <div>
-            <label for="full_name">Full Name</label>
-            <input type="text"
-                   id="full_name"
-                   value="{{ full_name }}"
-                   readonly>
+        <div class="profile-fields">
+            <div class="profile-field">
+                <label for="full_name">Full Name</label>
+                <input type="text"
+                       id="full_name"
+                       value="{{ full_name }}"
+                       readonly>
+            </div>
+            <div class="profile-field">
+                <label for="date_of_birth">Date of Birth</label>
+                <input type="text"
+                       id="date_of_birth"
+                       value="{{ date_of_birth }}"
+                       readonly>
+            </div>
+            <div class="profile-field">
+                <label for="gender">Gender</label>
+                <input type="text"
+                       id="gender"
+                       value="{{ gender | capitalize }}"
+                       readonly>
+            </div>
         </div>
-        <div>
-            <label for="date_of_birth">Date of Birth</label>
-            <input type="text"
-                   id="date_of_birth"
-                   value="{{ date_of_birth }}"
-                   readonly>
-        </div>
-        <div>
-            <label for="gender">Gender</label>
-            <input type="text"
-                   id="gender"
-                   value="{{ gender | capitalize }}"
-                   readonly>
-
-        </div>
-
     </section>
 
-    <section class="account-verification">
-
-        <h2>Account Verification</h2>
+    <section class="profile-section account-verification">
+        <div class="profile-section-heading">
+            <h2>Account Verification</h2>
+            {% if verified %}
+                <span class="status-badge status-verified">Verified</span>
+            {% else %}
+                <span class="status-badge status-unverified">Unverified</span>
+            {% endif %}
+        </div>
 
         {% if verified %}
-
-            <p>Account Status: Verified</p>
-
             <h3>Your account is now verified!</h3>
-
             <p>
-                You can now access the Companion Finder
-                and communicate with others to meet your matches.
+                You can now access the Companion Finder and communicate with others to meet your matches.
             </p>
-
-            <a class="button"
-               href="{{ url_for('companions') }}">
-
+            <a class="button" href="{{ url_for('companions') }}">
                 Find a companion
-
             </a>
         {% else %}
-
-            <p>Account Status: Unverified</p>
-
             <p>
-                Verify your account to access the Companion
-                Finder and connect with other walking companions.
+                Verify your account to access the Companion Finder and connect with other walking companions.
             </p>
-
             <h3>Verification Requirements</h3>
-
-            <ul>
+            <ul class="verification-list">
                 <li>A valid passport or driving licence.</li>
-
                 <li>A clear photo of your face.</li>
             </ul>
-
-            <form method="POST"
+            <form class="profile-verification-form"
+                  method="POST"
                   action="{{ url_for('profile') }}">
-
-                <button type="submit">
-
-                    Verify
-                </button>
+                <button type="submit">Verify account</button>
             </form>
         {% endif %}
     </section>
