@@ -1,10 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Walking Companion</h1>
-  <p>Find a verified companion and plan a safe route.</p>
-  <nav>
-    <a class="button" href="/companions">Find a companion</a>
-    <a class="button" href="/route">Plan a safe route</a>
-    <a class="button" href="/login">Login</a>
-  </nav>
+  <h1>Welcome</h1>
+  <p>Choose where you would like to start.</p>
+  <div class="home-sections">
+    <section>
+      <h2>Companion Finder</h2>
+      <p>
+        Explore user profiles, discover suitable walking companions and match with people who share your interest in walking.
+      </p>
+      <a class="button" href="{{ url_for('companions') }}">
+        Find a companion
+      </a>
+    </section>
+
+    <section>
+      <h2>Route Finder</h2>
+      <p>
+        Explore available destinations, choose a safe route and view the route on a map with safety warnings that help suit your needs.               
+      </p>
+      <a class="button" href="{{ url_for('route_planner') }}">
+        Find a route
+      </a>
+    </section>
+  </div>
 {% endblock %}

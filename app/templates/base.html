@@ -7,8 +7,20 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+     {% if request.endpoint in ['home', 'companions', 'route_planner', 'messages', 'profile'] %}
+        <header>
+            <h1>SafeStride</h1>
+            <nav aria-label="Main navigation">
+                <a href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} class="is-selected"{% endif %}>Home</a>
+                <a href="{{ url_for('companions') }}"{% if request.endpoint == 'companions' %} class="is-selected"{% endif %}>Companions</a>
+                <a href="{{ url_for('route_planner') }}"{% if request.endpoint == 'route_planner' %} class="is-selected"{% endif %}>Routes</a>
+                <a href="{{ url_for('messages') }}"{% if request.endpoint == 'messages' %} class="is-selected"{% endif %}>Messages</a>
+                <a href="{{ url_for('profile') }}"{% if request.endpoint == 'profile' %} class="is-selected"{% endif %}>Profile</a>
+            </nav>
+        </header>
+    {% endif %}
+    <main>
+        {% block content %} {% endblock %}
+    </main>
 </body>
 </html>

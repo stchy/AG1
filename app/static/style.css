@@ -6,7 +6,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background: #f4f7f5;
-  color: #1f2933;
+  color: #000000;
   line-height: 1.5;
 }
 
@@ -15,7 +15,7 @@ main {
   margin: 48px auto;
   padding: 40px;
   background: #ffffff;
-  border: 1px solid #dde6df;
+  border: 1px solid #f4f7f5;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(31, 41, 51, 0.08);
   text-align: center;
@@ -42,12 +42,59 @@ p {
   font-size: 16px;
 }
 
+.home-sections {
+  display: flex;
+  gap: 20px;
+  text-align: left;
+}
+
+.home-sections section {
+  flex: 1;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 16px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #f4f7f5;
+  box-shadow: 0 4px 16px rgba(31, 41, 51, 0.06);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header strong {
+  color: #1B3D2E;
+  font-size: 20px;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 8px;
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 2px solid #1B3D2E;
+  border-radius: 8px;
+  background: #1B3D2E;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.is-selected,
+nav a.is-selected:hover {
+  background: #dce9df;
+  color: #1B3D2E;
 }
 
 .button {
@@ -60,6 +107,7 @@ nav {
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
+  gap: 12px;
 }
 
 .button:hover {
@@ -76,7 +124,23 @@ nav {
 }
 
 nav {
+    flex-direction: row;
+}
+
+@media (max-width: 700px) {
+  header {
     flex-direction: column;
+    padding: 16px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    flex: 1 1 120px;
+    text-align: center;
+  }
 }
 
 .button {
@@ -154,6 +218,12 @@ input[type="password"] {
     border: 4px solid #1B3D2E;
     border-radius: 8px;
     font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .home-sections {
+    flex-direction: column;
+  }
 }
 
 input[type="date"] {

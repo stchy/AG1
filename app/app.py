@@ -1,21 +1,36 @@
 import flask
-from flask import render_template, request
+from flask import render_template, request, redirect, url_for
 from datetime import date
 import re
 
+
 app = flask.Flask(__name__)
 
+
 @app.route('/')
+def start():
+    return redirect(url_for('login_page'))
+
+@app.route('/home')
 def home():
     return render_template('index.html')
 
 @app.route('/companions')
 def companions():
+   
     return render_template('companions.html')
 
 @app.route('/route')
 def route_planner():
     return render_template('route.html')
+
+@app.route('/messages')
+def messages():
+    return render_template('messages.html')
+
+@app.route('/profile')
+def profile():
+    return render_template('profile.html')
 
 @app.route('/login' , methods=['GET', 'POST'])    ##tell flask to use this function for the /login route and allow both GET and POST requests
 def login_page():                                 ##dufine the function that will handle the /login route
@@ -27,7 +42,7 @@ def login_page():                                 ##dufine the function that wil
             return render_template('login.html', message="Please fill in all fields.")
         
         else:
-            return render_template('route.html')
+            return redirect(url_for('home'))
         
         return render_template(
         'login.html',
@@ -109,12 +124,7 @@ def signup():
                 today=today
             ), 400
 
-        # All validation checks have passed
-        return render_template(
-            'route.html',
-            message='Validation successful.',
-            today=today
-        )
+        return redirect(url_for('home'))
 
     # display the sign-up page
     return render_template('signup.html', today=today)
