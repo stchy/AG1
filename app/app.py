@@ -30,14 +30,137 @@ def companions():
 def route_planner():
     return render_template('route.html')
 
-@app.route('/messages')
+@app.route('/messages', methods = ['GET', 'post'])
 def messages():
 
     if not session.get('verified'):
         return render_template(
-            'verification_required.html'
+            'verification_required.html' , featrue_name = 'Messages'
         )
-    return render_template('messages.html')
+     # Dummy conversations
+    contacts = {
+        '1': {
+            'name': 'Nick',
+            'message': 'Would 11am work for you?'
+        },
+        '2': {
+            'name': 'Tom',
+            'message': 'Hi! Do you know any good walking routes nearby??'
+        },
+        '3': {
+            'name': 'Sara',
+            'message': 'No, I can not make it at this time.'
+        }
+    }
+    
+
+    # Retrieve blocked users
+    blocked_users = session.get('blocked_users', [])
+
+    #remove blocked users from the conversation list
+    contacts = {
+        user_id: user
+        for user_id, user in contacts.items()
+        if user_id not in blocked_users
+    }
+    # Retrieve previous messages
+    chat_history = session.get('chat_history', {})
+
+    if request.method == 'POST':
+
+        user_id = request.form.get('user_id')
+        action = request.form.get('action')
+
+        # check if the selected user is available
+        if user_id not in contacts:
+            return redirect(url_for('messages'))
+
+        # Send a message
+        if action == 'send_message':
+
+            message = request.form.get('message', '').strip()
+
+            # check if the message is empty
+            if not message:
+                return redirect(url_for(
+                    'messages',
+                    contact=user_id,
+                    status='empty_message'
+                ))
+
+            if user_id not in chat_history:
+                chat_history[user_id] = []
+
+            chat_history[user_id].append(message)
+
+            # Keep the last three messages 
+            chat_history[user_id] = chat_history[user_id][-3:]
+
+            session['chat_history'] = chat_history
+
+            return redirect(url_for(
+                'messages',
+                contact=user_id
+            ))
+
+        # Block a user
+        elif action == 'block':
+
+            blocked_users.append(user_id)
+            session['blocked_users'] = blocked_users
+
+            chat_history.pop(user_id, None)
+            session['chat_history'] = chat_history
+
+            return redirect(url_for(
+                'messages',
+                status='blocked'
+            ))
+
+        # Report a user
+        elif action == 'report':
+
+            reason = request.form.get('reason', '').strip()
+
+            # Check if the report reason is empty
+            if not reason:
+                return redirect(url_for(
+                    'messages',
+                    contact=user_id,
+                    report='1',
+                    status='empty_report'
+                ))
+
+            #successful report submission
+            return redirect(url_for(
+                'messages',
+                contact=user_id,
+                status='reported'
+            ))
+
+        return redirect(url_for('messages'))
+
+    # Select a conversation
+    selected_user = request.args.get('contact')
+
+    if selected_user not in contacts:
+        selected_user = next(iter(contacts), None)
+
+    # control report form visibility
+    show_report = request.args.get('report') == '1'
+
+    # retrieve feedback status
+    status = request.args.get('status')
+
+    # display the messages page
+    return render_template(
+        'messages.html',
+        contacts=contacts,
+        selected_user=selected_user,
+        chat_history=chat_history,
+        show_report=show_report,
+        status=status
+    )
 
 @app.route('/profile', methods=['GET','POST'])
 def profile():
