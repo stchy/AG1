@@ -18,6 +18,16 @@ SUPABASE_PUBLISHABLE_KEY = os.environ["SUPABASE_PUBLISHABLE_KEY"]
 def get_supabase_client():
     return create_client(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
 
+def get_authenticated_supabase_client():
+    supabase = get_supabase_client()
+    access_token = session.get('access_token')
+    refresh_token = session.get('refresh_token')
+
+    if access_token and refresh_token:
+        supabase.auth.set_session(access_token, refresh_token)
+
+    return supabase
+
 def auth_error_message(error):
     return getattr(error, 'message', str(error))
 
@@ -188,10 +198,28 @@ def messages():
 def profile():
     #  account verification
     if request.method == 'POST':
+        try:
+            supabase = get_authenticated_supabase_client()
+            profile_data = supabase.auth.update_user({
+                'data': {
+                    'verified': True
+                }
+            }).user.user_metadata
 
-        session['verified'] = True
-
-        return redirect(url_for('profile'))
+            session['verified'] = profile_data.get('verified', False)
+            return redirect(url_for('profile'))
+        except Exception as e:
+            full_name = session.get('full_name', 'Not provided')
+            date_of_birth = session.get('date_of_birth', 'Not provided')
+            gender = session.get('gender', 'Not provided')
+            return render_template(
+                'profile.html',
+                full_name=full_name,
+                date_of_birth=date_of_birth,
+                gender=gender,
+                verified=session.get('verified', False),
+                message=f'Unable to save verification: {auth_error_message(e)}'
+            ), 400
 
     # Retrieve personal information
     full_name = session.get('full_name', 'Not provided')
@@ -248,6 +276,8 @@ def login_page():                                 ##dufine the function that wil
         session['date_of_birth'] = profile_data.get('date_of_birth', 'Not provided')
         session['gender'] = profile_data.get('gender', 'Not provided')
         session['verified'] = profile_data.get('verified', False)
+        session['access_token'] = response.session.access_token
+        session['refresh_token'] = response.session.refresh_token
         
         return redirect(url_for('home'))
         
@@ -345,7 +375,8 @@ def signup():
                     'data': {
                         'full_name': full_name,
                         'date_of_birth': date_of_birth,
-                        'gender': gender
+                        'gender': gender,
+                        'verified': False
                     }
                 }
             })
