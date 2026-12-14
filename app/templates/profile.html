@@ -3,6 +3,10 @@
 {% block title %}My Profile | SafeStride{% endblock %}
 
 {% block content %}
+    {% if message %}
+        <p class="status-message status-message-warning">{{ message }}</p>
+    {% endif %}
+
     <div class="profile-heading">
         <h1>My Profile</h1>
         <p>View your personal information and manage your account.</p>

@@ -4,177 +4,124 @@
 {% block title %}Messages | Safe Stride{% endblock %}
 
 {% block content %}
+    <div class="messages-page">
+        <div class="messages-heading">
+            <div>
+                <h1>Messages</h1>
+                <p>Stay connected with your walking companions.</p>
+            </div>
+        </div>
 
-    <h1>Messages</h1>
+        {% if status == 'blocked' %}
+            <p class="status-message">User blocked successfully.</p>
+        {% elif status == 'reported' %}
+            <p class="status-message">Your report has been submitted successfully.</p>
+        {% elif status == 'empty_message' %}
+            <p class="status-message status-message-warning">Please enter a message before sending.</p>
+        {% endif %}
 
-    <p>
-        Stay connected with your walking companions.
-    </p>
-    {% if status == 'blocked' %}
+        <div class="messages-container">
+            <aside class="conversations-list" aria-label="Conversations">
+                <h2>Conversations</h2>
 
-        <p>User blocked successfully.</p>
-
-    {% elif status == 'reported' %}
-
-        <p>Your report has been submitted successfully.</p>
-
-    {% elif status == 'empty_message' %}
-
-        <p>Please enter a message before sending.</p>
-
-    {% endif %}
-
-    <div class="messages-container">
-        <section class="conversations-list">
-            <h2>Conversations</h2>
-
-            {% for user_id, user in contacts.items() %}
-
-                <div class="conversation">
-                    <a href="{{ url_for('messages', contact=user_id) }}">
-
-                        {{ user.name }}
-
+                {% for user_id, user in contacts.items() %}
+                    <a class="conversation{% if selected_user == user_id %} is-selected{% endif %}"
+                       href="{{ url_for('messages', contact=user_id) }}">
+                        <span class="conversation-avatar" aria-hidden="true">{{ user.name[0] }}</span>
+                        <span class="conversation-details">
+                            <strong>{{ user.name }}</strong>
+                            <span>{{ user.message }}</span>
+                        </span>
                     </a>
-                </div>
-            {% else %}
-                <p>No conversations available.</p>
-            {% endfor %}
-        </section>
-        {% if selected_user %}
-            <section class="chat-container">
+                {% else %}
+                    <p class="no-conversations">No conversations available.</p>
+                {% endfor %}
+            </aside>
 
-                <h2>{{ contacts[selected_user].name }}</h2>
+            {% if selected_user %}
+                <section class="chat-container" aria-label="Chat with {{ contacts[selected_user].name }}">
+                    <div class="chat-header">
+                        <div class="chat-person">
+                            <span class="conversation-avatar" aria-hidden="true">{{ contacts[selected_user].name[0] }}</span>
+                            <h2>{{ contacts[selected_user].name }}</h2>
+                        </div>
 
-                <div class="chat-actions">
-
-                    <form method="POST"
-                          action="{{ url_for('messages') }}">
-
-                        <input type="hidden"
-                               name="user_id"
-                               value="{{ selected_user }}">
-
-                        <button type="submit"
-                                name="action"
-                                value="block">
-
-                            Block
-                        </button>
-                    </form>
-                    <a class="button"
-                       href="{{ url_for('messages',
-                                        contact=selected_user,
-                                        report='1') }}">
-
-                        Report
-
-                    </a>
-
-                </div>
-
-                <div class="received-message">
-
-                    <strong>
-                        {{ contacts[selected_user].name }}:
-                    </strong>
-
-                    <p>
-                        {{ contacts[selected_user].message }}
-                    </p>
-
-                </div>
-
-                {% for message in chat_history.get(selected_user, []) %}
-
-                    <div class="sent-message">
-
-                        <strong>You:</strong>
-
-                        <p>{{ message }}</p>
-
+                        <div class="chat-actions">
+                            <form method="POST" action="{{ url_for('messages') }}">
+                                <input type="hidden" name="user_id" value="{{ selected_user }}">
+                                <button class="chat-action-button block-button"
+                                        type="submit"
+                                        name="action"
+                                        value="block">
+                                    Block
+                                </button>
+                            </form>
+                            <a class="chat-action-button report-button"
+                               href="{{ url_for('messages', contact=selected_user, report='1') }}">
+                                Report
+                            </a>
+                        </div>
                     </div>
 
-                {% endfor %}
+                    <div class="chat-messages" aria-live="polite">
+                        <div class="message-bubble received-message">
+                            <strong>{{ contacts[selected_user].name }}</strong>
+                            <p>{{ contacts[selected_user].message }}</p>
+                        </div>
 
-                <form method="POST"
-                      action="{{ url_for('messages') }}">
+                        {% for message in chat_history.get(selected_user, []) %}
+                            <div class="message-bubble sent-message">
+                                <strong>You</strong>
+                                <p>{{ message }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
 
-                    <input type="hidden"
-                           name="user_id"
-                           value="{{ selected_user }}">
+                    <form class="message-form"
+                          method="POST"
+                          action="{{ url_for('messages') }}">
+                        <input type="hidden" name="user_id" value="{{ selected_user }}">
+                        <label for="message">Write your message</label>
+                        <div class="message-input-row">
+                            <input type="text"
+                                   id="message"
+                                   name="message"
+                                   placeholder="Type your message..."
+                                   maxlength="200">
+                            <button type="submit" name="action" value="send_message">Send</button>
+                        </div>
+                    </form>
 
-                    <label for="message">
-
-                        Write your message
-
-                    </label>
-                    <input type="text"
-                           id="message"
-                           name="message"
-                           placeholder="Type your message..."
-                           maxlength="200">
-
-                    <button type="submit"
-                            name="action"
-                            value="send_message">
-
-                        Send
-                    </button>
-                </form>
-                {% if show_report %}
-                    <section class="report-container">
-
-                        <h3>
-                            Report {{ contacts[selected_user].name }}
-                        </h3>
-                        <p>
-                            Please explain why you are
-                            reporting this user.
-                        </p>
-                        {% if status == 'empty_report' %}
-
-                            <p>
-                                Please enter a reason
-                                for reporting this user.
-                            </p>
-
-                        {% endif %}
-                        <form method="POST"
-                              action="{{ url_for('messages') }}">
-
-                            <input type="hidden"
-                                   name="user_id"
-                                   value="{{ selected_user }}">
-
-                            <label for="reason">
-
-                                Reason for reporting
-
-                            </label>
-
-                            <textarea id="reason"
-                                      name="reason"
-                                      rows="4"
-                                      maxlength="500"
-                                      placeholder="Enter your reason here..."></textarea>
-
-                            <button type="submit"
-                                    name="action"
-                                    value="report">
-
-                                Submit Report
-                            </button>
-                        </form>
-                        <a href="{{ url_for('messages',
-                                            contact=selected_user) }}">
-
-                            Cancel
-                        </a>
-                    </section>
-                {% endif %}
-            </section>
-        {% endif %}
+                    {% if show_report %}
+                        <section class="report-container">
+                            <h3>Report {{ contacts[selected_user].name }}</h3>
+                            <p>Please explain why you are reporting this user.</p>
+                            {% if status == 'empty_report' %}
+                                <p class="status-message status-message-warning">
+                                    Please enter a reason for reporting this user.
+                                </p>
+                            {% endif %}
+                            <form method="POST" action="{{ url_for('messages') }}">
+                                <input type="hidden" name="user_id" value="{{ selected_user }}">
+                                <label for="reason">Reason for reporting</label>
+                                <textarea id="reason"
+                                          name="reason"
+                                          rows="4"
+                                          maxlength="500"
+                                          placeholder="Enter your reason here..."></textarea>
+                                <div class="report-form-actions">
+                                    <button type="submit" name="action" value="report">Submit Report</button>
+                                    <a class="chat-action-button report-cancel"
+                                       href="{{ url_for('messages', contact=selected_user) }}">
+                                        Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </section>
+                    {% endif %}
+                </section>
+            {% endif %}
+        </div>
     </div>
 
 {% endblock %}
