@@ -69,4 +69,12 @@
             </form>
         {% endif %}
     </section>
+    <form method="POST" action="{{ url_for('logout') }}">
+
+    <button type="submit">
+        Log out
+    </button>
+
+</form>
 {% endblock %}
+

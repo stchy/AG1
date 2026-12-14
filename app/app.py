@@ -187,6 +187,11 @@ def profile():
         verified=verified                 
     )
 
+@app.route('/logout', methods=['POST'])
+def logout():
+    session.clear()
+    return redirect(url_for('login_page'))
+
 @app.route('/login' , methods=['GET', 'POST'])    ##tell flask to use this function for the /login route and allow both GET and POST requests
 def login_page():                                 ##dufine the function that will handle the /login route
     if request.method == 'POST':                  ##check wether the vistor submite the form or not
