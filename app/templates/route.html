@@ -36,10 +36,16 @@
     </div>
   </div>
 
-  <a href="{{ url_for('messages') }}">Share route with your companions</a>
   <br>
   <p id ="route-message"></p>
   <img id="route-image" hidden width="400">
+  <section id="route-hazards" hidden>
+
+    <h2>Route Hazards</h2>
+
+    <ul id="hazard-list"></ul>
+
+</section>
 
   <script> 
     function selectButton(button) {
@@ -56,14 +62,78 @@
       document.getElementById("route-image").hidden = true;
       document.getElementById("route-message").textContent ="";
       document.querySelector("." + dest).hidden = false;
+      document.getElementById("route-hazards").hidden = true;
     }
 
+    const routeDetails = {
+
+
+        route1tesco: { time: 12, distance: 700 },
+         route2tesco: { time: 15, distance: 700 },
+        route3tesco: { time: 13, distance: 700 },
+
+        route1costa: { time: 8, distance: 450 },
+        route2costa: { time: 11, distance: 600 },
+        route3costa: { time: 9, distance: 450 },
+
+        route1park: { time: 6, distance: 350 },
+        route2park: { time: 10, distance: 550 },
+        route3park: { time: 16, distance: 850 }
+
+    };
+
+
+const routeHazards = {
+
+    route1tesco: ["Orange - Uneven pavement"],
+    route2tesco: ["Orange - Uneven pavement", "Red - Steps"],
+    route3tesco: ["Orange - Uneven pavement"],
+
+    route1costa: [],
+    route2costa: ["Red - Steps"],
+    route3costa: ["Orange - Uneven pavement"],
+
+    route1park: [],
+    route2park: [],
+    route3park: ["Red - Steps"]
+
+};
 
   function ShowRoute(file, label, button) {
     selectButton(button);
     document.getElementById("route-image").src = "/static/images/" + file + ".png";
     document.getElementById("route-image").hidden = false;
-    document.getElementById("route-message").textContent = label + " selected";
+    document.getElementById("route-message").textContent =
+    label + " | Estimated walking time: " +
+    routeDetails[file].time + " minutes | Distance: " +
+    routeDetails[file].distance + " metres";
+
+
+const hazardList = document.getElementById("hazard-list");
+
+hazardList.innerHTML = "";
+
+const hazards = routeHazards[file] || [];
+
+if (hazards.length === 0) {
+
+    const item = document.createElement("li");
+    item.textContent = "No hazards marked on this route.";
+    hazardList.appendChild(item);
+
+} else {
+
+    hazards.forEach(function(hazard) {
+
+        const item = document.createElement("li");
+        item.textContent = hazard;
+        hazardList.appendChild(item);
+
+    });
+
+}
+
+document.getElementById("route-hazards").hidden = false;
   }
 
   </script>
