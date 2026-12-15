@@ -32,3 +32,10 @@
 
 ### If you committed to `main` by accident
 Don't push. In GitHub Desktop, go to **Edit > Undo Commit** (or right-click the commit in History and choose **Undo**), then create a new branch and commit your work there. If you've already pushed, tell the team straight away so we can fix it together.
+
+
+### Dependencies
+Flask 3.1.3
+Jinja2 3.1.6
+Supabase
+python-dotenv
