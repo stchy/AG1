@@ -4,35 +4,60 @@
   <h1>Find a companion</h1>
   <p>Match with other verified users for a safer, more social walking experience!</p>
   <p id="message" class="match-message"></p>
-  <img id="photo" src="https://picsum.photos/seed/1/300/400" width="300" height="400">
+  <img id="photo" src="" width="300" height="400" style="object-fit: cover;" alt="Profile photo">
   <div class="companion-button-group">
     <a class="button" onclick="like()">Like</a>
     <a class="button" onclick="pass()">Pass</a>
   </div>
 
-  <script> 
-  // This script allows the user to move onto the next photo upon pressing like or pass.
-  let next = 1;
-  let timer;
-  function nextphoto() {
-    next++
-    clearMessage();
-    document.getElementById("photo").src = "https://picsum.photos/seed/" + next + "/300/400";
-  }
-  // Because this is a low-fi demo, the user has a 50/50 chance to match with whoever they're liking
-  function like() {
-    const matched = Math.random() <0.5;
-    document.getElementById("message").textContent = 
-      matched ? "You've matched!" : "Unfortunately, you have not matched with this person yet."
+  <script>
+    // Build a list of 200 portraits (100 women + 100 men), then shuffle it
+    const photos = [];
+    for (let i = 0; i < 100; i++) {
+      photos.push(`https://randomuser.me/api/portraits/women/${i}.jpg`);
+      photos.push(`https://randomuser.me/api/portraits/men/${i}.jpg`);
+    }
+    photos.sort(() => Math.random() - 0.5);
+
+    let index = 0;
+    let timer;
+
+    const photoEl = document.getElementById("photo");
+    const messageEl = document.getElementById("message");
+
+    // Show the current photo
+    function showPhoto() {
+      photoEl.src = photos[index % photos.length];
+    }
+
+    // Move on to the next photo and clear any match message
+    function nextphoto() {
+      index++;
+      clearMessage();
+      showPhoto();
+    }
+
+    // Because this is a low-fi demo, the user has a 50/50 chance
+    // of matching with whoever they're liking
+    function like() {
+      clearTimeout(timer); // prevents double-clicks from skipping a profile
+      const matched = Math.random() < 0.5;
+      messageEl.textContent = matched
+        ? "You've matched!"
+        : "Unfortunately, you have not matched with this person yet.";
       timer = setTimeout(nextphoto, 1500);
-  }
-  function pass() {
-    clearTimeout(timer)
-    nextphoto();
-  }
-  function clearMessage() {
-    document.getElementById("message"). textContent = ""
-  }
+    }
+
+    function pass() {
+      clearTimeout(timer);
+      nextphoto();
+    }
+
+    function clearMessage() {
+      messageEl.textContent = "";
+    }
+
+    // Load the first photo when the page opens
+    showPhoto();
   </script>
-  
 {% endblock %}
