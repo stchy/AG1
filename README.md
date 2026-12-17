@@ -33,9 +33,25 @@
 ### If you committed to `main` by accident
 Don't push. In GitHub Desktop, go to **Edit > Undo Commit** (or right-click the commit in History and choose **Undo**), then create a new branch and commit your work there. If you've already pushed, tell the team straight away so we can fix it together.
 
+### Challenge and Route
+Route: Implementation
+Challenge: Global Health
+
 
 ### Dependencies
 Flask 3.1.3
 Jinja2 3.1.6
-Supabase
-python-dotenv
+Supabase - https://supabase.com/docs/guides/local-development/cli/getting-started
+python-dotenv Latset Ver
+Python 3.15.3
+
+
+### Installation Instuctions
+
+Above dependencies need to be installed and a suitable IDE, VScode is recommended. A .env file needs to be created following the format of .env.example, the server details can be requested by emailing me @w240929398@northumbria.ac.uk. When project is made naviagate to the app folder using 'cd app' in terminal and run 'python3 app.py' to initialise the app. Follow the provided link in terminal to open the site.
+
+Details for premade verified account:
+email: benbrown118@icloud.com
+password: TestPass1
+
+
